@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Materiales StF 2026</title>
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Materiales StF">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#c2410c">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1f2328;--mu:#6b7280;--bd:#e3e1da;--ac:#c2410c;--hl:#fff3e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--card:#222427;--tx:#ececec;--mu:#9aa0a6;--bd:#34373b;--ac:#fb923c;--hl:#3a2c1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181a;--card:#222427;--tx:#ececec;--mu:#9aa0a6;--bd:#34373b;--ac:#fb923c;--hl:#3a2c1c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px}
+h1{font-size:20px;margin:0 0 2px}.sub{color:var(--mu);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kpi b{display:block;font-size:19px;color:var(--ac)}.kpi span{font-size:12px;color:var(--mu)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:4px;border-bottom:1px solid var(--bd);text-align:right;font-size:13px}
+th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:600}
+input{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:6px;padding:4px;text-align:right}
+td:first-child input{text-align:left}input:focus{border-color:var(--ac);outline:none;background:var(--bg)}
+tr.sel{background:var(--hl)}td.tot{font-weight:600;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}
+.nm{display:flex;align-items:center}
+button,select{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.pie{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+.leg{flex:1;min-width:220px;max-height:340px;overflow:auto;font-size:13px}
+.leg div{display:flex;align-items:center;padding:3px 4px;border-radius:6px;cursor:pointer;gap:2px}.leg div:hover,.leg .sel{background:var(--hl)}
+.leg em{margin-left:auto;font-style:normal;color:var(--mu);padding-left:8px;white-space:nowrap}
+svg text{fill:var(--tx);font-size:11px}path{cursor:pointer;stroke:var(--card);stroke-width:1.5}path:hover{opacity:.8}
+.bars .r{display:flex;align-items:center;gap:6px;font-size:12px;margin:3px 0}.bars .l{width:110px;flex:none}.bars .t{flex:1;background:var(--bg);border-radius:4px;height:16px}.bars .f{height:16px;border-radius:4px}.bars .v{width:70px;text-align:right;flex:none}
+#tip{position:fixed;pointer-events:none;background:#000c;color:#fff;font-size:12px;padding:5px 8px;border-radius:6px;display:none;z-index:9}
+[contenteditable]{outline:none}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:8px}#logo{max-height:56px;max-width:130px;display:none}.pt{display:none;font-size:12px;color:var(--mu)}
+@media print{:root{--bg:#fff!important;--card:#fff!important;--tx:#000!important;--mu:#555!important;--bd:#ccc!important;--hl:#fff!important;color-scheme:light!important}body{padding:0}.noprint,button,select,.bar>span{display:none!important}.tw{overflow:visible}table{min-width:0}th:last-child,td:last-child{display:none}.card{break-inside:avoid}.pt{display:block}tr.sel{background:none}input{border:0;padding:0}.leg{max-height:none;overflow:visible}@page{margin:12mm}}
+</style></head><body>
+<div class="hd"><img id="logo" alt="Logo 3dF Desarrollos"><div><h1 contenteditable id="ttl">Materiales pedidos en obra – 2026</h1>
+<div class="sub" contenteditable id="sub">Edificio StF · Resumen anual (enero a noviembre)</div><div class="pt" id="pd"></div></div></div>
+<div class="bar noprint"><button class="p" id="pdf">Exportar PDF</button><button id="lgb">Cargar logo</button><input type="file" id="lgf" accept="image/*" hidden></div>
+
+<div class="kpis card" id="kpis"></div>
+
+<div class="card">
+<div class="bar"><b>Gráfico de torta</b>
+<select id="met"><option value="tot">Precio total ($)</option><option value="uni">Unidades</option><option value="cant">Cantidad (pallets / unid.)</option><option value="pu">Precio unitario ($)</option></select>
+<span style="color:var(--mu);font-size:12px">Tocá una porción o un material para resaltarlo en la tabla</span></div>
+<div class="pie"><svg id="pie" width="300" height="300" viewBox="-150 -150 300 300"></svg><div class="leg" id="leg"></div></div>
+</div>
+
+<div class="card">
+<div class="bar"><b>Tipo de material pedido</b>
+<button class="p" id="add">+ Agregar fila</button><button id="rst">Restablecer datos</button><button id="th">Claro / oscuro</button></div>
+<div class="tw"><table><thead><tr><th>Tipo de material pedido</th><th>Cantidad (pallet)</th><th>Unidades</th><th>Precio unitario ($)</th><th>Precio total ($)</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<div style="color:var(--mu);font-size:12px;margin-top:6px">Precio total = Unidades × Precio unitario (se recalcula solo). Los cambios se guardan en este dispositivo.</div>
+</div>
+
+<div class="card"><b>Cantidad de ladrillos (u) pedidos en 2026</b><div class="bars" id="b1"></div></div>
+<div class="card"><b>Cantidad de materiales (u) en 2026</b><div class="bars" id="b2"></div></div>
+<div id="tip"></div>
+
+<script>
+var D0=[["Ladrillos comunes",14,11200,161.25],["LH8",45,8910,492.17],["LH12",17,2448,546.30],["LH18",44,3960,787.23],["DM20",54,4860,891.32],["Retak 15",1,100,3907.10],["Cemento",33,2640,4333.85],["Plasticor",8,400,3867.30],["Cal",6.5,520,3634.02],["Arena",136,136,17273.02],["Granza fina",0,0,19899],["Klaukol",36,36,6010.65],["Tacurú",13,13,131440],["Ceresita",34,34,34027.60],["Hierros del 6",85,85,4147.50],["Hierros del 8",200,200,7865.30],["Hierros del 12",4,4,17600],["Bolsas de perlita",4,4,4797],["Planchas de EPS",110,110,1494],["Celublock p/Retak",5,5,11584.37],["Hormivisto",0,46,0],["Yeso",12,756,0]];
+var K="stf_mat_2026_v1",rows,sel=-1;
+function load(){try{var s=localStorage.getItem(K);if(s){var o=JSON.parse(s);rows=o.r;if(o.t)ttl.textContent=o.t;if(o.s)sub.textContent=o.s;return}}catch(e){}rows=D0.map(function(r){return r.slice()})}
+function save(){try{localStorage.setItem(K,JSON.stringify({r:rows,t:ttl.textContent,s:sub.textContent}))}catch(e){}}
+var $=function(i){return document.getElementById(i)},ttl=$("ttl"),sub=$("sub");
+var nf=new Intl.NumberFormat("es-AR",{maximumFractionDigits:2});
+function money(n){return "$ "+nf.format(n)}
+function num(v){v=String(v).replace(/\$|\s/g,"");if(v.indexOf(",")>-1)v=v.replace(/\./g,"").replace(",",".");var n=parseFloat(v);return isNaN(n)?0:n}
+function col(i,n){return "hsl("+Math.round(i*137.5%360)+",62%,52%)"}
+function tot(r){return r[2]*r[3]}
+function val(r,m){return m=="tot"?tot(r):m=="uni"?r[2]:m=="cant"?r[1]:r[3]}
+function build(){var h="";rows.forEach(function(r,i){h+='<tr data-i="'+i+'" class="'+(i==sel?"sel":"")+'"><td><div class="nm"><i class="dot" style="background:'+col(i)+'"></i><input value="'+r[0].replace(/"/g,"&quot;")+'" data-i="'+i+'" data-c="0"></div></td><td><input inputmode="decimal" value="'+nf.format(r[1])+'" data-i="'+i+'" data-c="1"></td><td><input inputmode="decimal" value="'+nf.format(r[2])+'" data-i="'+i+'" data-c="2"></td><td><input inputmode="decimal" value="'+nf.format(r[3])+'" data-i="'+i+'" data-c="3"></td><td class="tot" id="t'+i+'">'+money(tot(r))+'</td><td><button data-del="'+i+'" title="Eliminar">✕</button></td></tr>'});$("tb").innerHTML=h;draw()}
+function slice(a0,a1,R,r){var l=a1-a0>Math.PI?1:0,c=Math.cos,s=Math.sin;return "M"+R*c(a0)+","+R*s(a0)+"A"+R+","+R+" 0 "+l+" 1 "+R*c(a1)+","+R*s(a1)+"L"+r*c(a1)+","+r*s(a1)+"A"+r+","+r+" 0 "+l+" 0 "+r*c(a0)+","+r*s(a0)+"Z"}
+function draw(){var m=$("met").value,T=0,isM=m=="tot"||m=="pu";rows.forEach(function(r){T+=Math.max(0,val(r,m))});
+var g="",lg="",a=-Math.PI/2;
+rows.forEach(function(r,i){var v=Math.max(0,val(r,m));if(!v||!T)return;var f=v/T,a1=a+f*Math.PI*2;if(f>.9999)a1=a+Math.PI*2-.001;
+g+='<path d="'+slice(a,a1,sel==i?142:132,62)+'" fill="'+col(i)+'" data-p="'+i+'"></path>';a=a1});
+rows.forEach(function(r,i){var v=Math.max(0,val(r,m));if(!v)return;lg+='<div data-p="'+i+'" class="'+(i==sel?"sel":"")+'"><i class="dot" style="background:'+col(i)+'"></i>'+r[0]+'<em>'+(isM?money(v):nf.format(v))+' · '+nf.format(v/T*100)+'%</em></div>'});
+var c=sel>=0&&rows[sel]?rows[sel]:null,lab=c?'<text text-anchor="middle" y="-8" style="font-weight:600">'+c[0]+'</text><text text-anchor="middle" y="10">'+(isM?money(val(c,m)):nf.format(val(c,m)))+'</text><text text-anchor="middle" y="26">'+(T?nf.format(Math.max(0,val(c,m))/T*100):0)+'%</text>':'<text text-anchor="middle" y="-4">Total</text><text text-anchor="middle" y="14" style="font-weight:600">'+(isM?money(T):nf.format(T))+'</text>';
+$("pie").innerHTML=g+lab;$("leg").innerHTML=lg||"Sin datos para mostrar";
+var gt=0,lu=0;rows.forEach(function(r){gt+=tot(r);if(isL(r))lu+=r[2]});
+$("kpis").innerHTML='<div class="kpi"><b>'+money(gt)+'</b><span>Total pedido en obra (2026)</span></div><div class="kpi"><b>'+rows.length+'</b><span>Tipos de material</span></div><div class="kpi"><b>'+nf.format(lu)+'</b><span>Ladrillos pedidos (u)</span></div>';
+bars("b1",rows.map(function(r,i){return [r,i]}).filter(function(x){return isL(x[0])}));
+bars("b2",rows.map(function(r,i){return [r,i]}).filter(function(x){return !isL(x[0])&&x[0][2]>0}).map(function(x){return [x[0],x[1],1]}))}
+function isL(r){return /ladrillo|^LH|^DM|retak 15/i.test(r[0])}
+function bars(id,items){var mx=1;items.forEach(function(x){mx=Math.max(mx,x[0][2])});var h="";items.forEach(function(x){h+='<div class="r"><span class="l">'+x[0][0]+'</span><span class="t"><div class="f" style="width:'+x[0][2]/mx*100+'%;background:'+col(x[1])+'"></div></span><span class="v">'+nf.format(x[0][2])+'</span></div>'});$(id).innerHTML=h}
+function pick(i){sel=(sel==i)?-1:i;document.querySelectorAll("#tb tr").forEach(function(t){t.className=(+t.dataset.i==sel)?"sel":""});draw();var t=document.querySelector('#tb tr[data-i="'+sel+'"]');if(t&&sel>=0)t.scrollIntoView({block:"nearest"})}
+document.addEventListener("click",function(e){var p=e.target.closest("[data-p]");if(p)return pick(+p.dataset.p);var d=e.target.closest("[data-del]");if(d){rows.splice(+d.dataset.del,1);sel=-1;save();build()}});
+$("tb").addEventListener("focusin",function(e){var t=e.target.closest("tr");if(t&&+t.dataset.i!=sel){sel=+t.dataset.i;document.querySelectorAll("#tb tr").forEach(function(x){x.className=(+x.dataset.i==sel)?"sel":""});draw()}});
+$("tb").addEventListener("input",function(e){var i=+e.target.dataset.i,c=+e.target.dataset.c;if(isNaN(c))return;rows[i][c]=c?num(e.target.value):e.target.value;var el=$("t"+i);if(el)el.textContent=money(tot(rows[i]));save();draw()});
+$("tb").addEventListener("focusout",function(e){var i=+e.target.dataset.i,c=+e.target.dataset.c;if(c>0&&rows[i])e.target.value=nf.format(rows[i][c])});
+$("met").onchange=draw;
+$("add").onclick=function(){rows.push(["Nuevo material",0,0,0]);sel=rows.length-1;save();build();var t=document.querySelector('#tb tr:last-child input');if(t){t.focus();t.select()}};
+$("rst").onclick=function(){if(confirm("¿Restablecer todos los datos originales del PDF?")){rows=D0.map(function(r){return r.slice()});sel=-1;save();build()}};
+$("th").onclick=function(){var r=document.documentElement,d=r.dataset.theme=="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark"};
+ttl.oninput=sub.oninput=save;
+var tip=$("tip");document.addEventListener("mousemove",function(e){var p=e.target.closest&&e.target.closest("path[data-p]");if(!p){tip.style.display="none";return}var r=rows[+p.dataset.p],m=$("met").value;tip.textContent=r[0]+": "+((m=="tot"||m=="pu")?money(val(r,m)):nf.format(val(r,m)));tip.style.display="block";tip.style.left=e.clientX+12+"px";tip.style.top=e.clientY+12+"px"});
+var LK=K+"_logo";function setLogo(s){var l=$("logo");if(s){l.src=s;l.style.display="block"}else l.style.display="none"}
+try{setLogo(localStorage.getItem(LK))}catch(e){}
+$("lgb").onclick=function(){$("lgf").click()};
+$("lgf").onchange=function(e){var f=e.target.files[0];if(!f)return;var im=new Image;im.onload=function(){var s=Math.min(1,400/im.width),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);var d=c.toDataURL("image/png");try{localStorage.setItem(LK,d)}catch(x){}setLogo(d)};im.src=URL.createObjectURL(f)};
+$("pdf").onclick=function(){sel=-1;draw();$("pd").textContent="Fecha: "+new Date().toLocaleDateString("es-AR");setTimeout(function(){window.print()},100)};
+load();build();
+</script></body></html>
